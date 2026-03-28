@@ -1,0 +1,37 @@
+# --- uv & Python Environment ---
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.python-version
+
+# --- uv lock file (Optional) ---
+# 보통 서비스용 레포지토리는 uv.lock을 포함하고, 
+# 라이브러리 성격이라면 제외하기도 하지만 학습용으론 포함하는 걸 권장합니다.
+# uv.lock 
+
+# --- Vector Database (ChromaDB) ---
+# 로컬에 생성된 벡터 인덱스 데이터가 Git에 올라가지 않도록 방지합니다.
+chroma_db/
+db/
+*.idx
+*.bin
+*.dat
+
+# --- Environment Variables & Secrets ---
+# API Key나 설정값이 노출되지 않도록 보호합니다.
+.env
+.env.local
+.env.*
+secrets.json
+
+# --- Editor & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs & Temp ---
+*.log
+tmp/
+temp/
