@@ -117,6 +117,40 @@ uv run 04_contextual_compression.py
 
 ---
 
+## 5. MultiQueryRetriever (Query Expansion)
+사용자의 질문이 모호하거나 너무 짧을 때, LLM을 활용해 질문을 다양한 관점으로 재해석(Expansion)하여 검색의 누락을 방지하는 기법입니다.
+
+### 💡 주요 기능
+* **Query Generation**: 입력된 하나의 질문을 바탕으로 LLM(`llama3.1`)이 유사한 의미를 가진 3~5개의 다른 질문을 생성합니다.
+* **Result Union**: 생성된 모든 질문으로 각각 검색을 수행한 뒤, 중복을 제거하고 모든 관련 문서들을 합쳐서 반환합니다.
+
+
+
+### 🛠️ 핵심 구현 포인트
+1.  **질문의 다양성 확보**: "API 인증 방법"이라는 단순한 질문을 "JWT 토큰 구현", "OAuth 2.0 보안 플로우", "API 권한 관리 전략" 등으로 확장하여 검색 범위(Recall)를 극대화합니다.
+2.  **LLM 기반 지능형 검색**: 단순 키워드 매칭의 한계를 넘어, 질문자의 의도를 파악한 검색이 가능해집니다.
+3.  **Retriever Chain**: 기존의 `basic_retriever`나 `ensemble_retriever`를 내부 리트리버로 감싸서(Wrap) 사용할 수 있어 확장성이 뛰어납니다.
+
+### 📊 기대 효과
+* **사용자 친화적**: 사용자가 전문 용어를 정확히 몰라도 LLM이 대신 전문적인 질문으로 변환해 검색해 줍니다.
+* **검색 누락 방지**: 벡터 유사도 검색에서 거리상 아깝게 놓쳤던 문서들을 다른 각도의 질문을 통해 찾아낼 수 있습니다.
+
+### 🏃 실행 방법
+```bash
+# 다섯 번째 실험 스크립트 실행 (질문 확장 검색)
+uv run 05_multi_query_retriever.py
+```
+
+---
+
+1.  **Ensemble**: 도구의 다양화 (BM25 + Vector)
+2.  **Weight**: 도구 간의 비중 조절
+3.  **Filter**: 메타데이터를 이용한 범위 제한
+4.  **Compression**: 검색 내용의 핵심 요약
+5.  **MultiQuery**: 질문의 다각화
+
+---
+
 **Tech Stack Summary:**
 * **Orchestration**: LangChain v1 (with `langchain-classic`)
 * **Local LLM/Embedding**: Ollama (`llama3.1:8b`, `bge-m3`)
