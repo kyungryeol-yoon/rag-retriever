@@ -151,6 +151,27 @@ uv run 05_multi_query_retriever.py
 
 ---
 
+### 🛠️ 이 파이프라인의 강점 (왜 이렇게 하나요?)
+
+1.  **확장성 (Multi-Query)**: 사용자가 "토큰 어떻게 써요?"라고 대충 물어도, 시스템은 내부적으로 "API 인증에서 JWT 사용법", "Authorization 헤더 구성 방식" 등으로 질문을 똑똑하게 늘려서 검색합니다.
+2.  **정확성 (Ensemble)**: LLM이 늘려준 질문들을 키워드(BM25)와 의미(Vector) 두 가지 방식으로 꼼꼼하게 찾습니다.
+3.  **효율성 (Compression)**: 검색된 문서가 길더라도 LLM 답변 생성에 꼭 필요한 핵심 문장(예: "JWT 토큰을 Authorization 헤더에 포함")만 추출해서 넘겨줍니다. 이는 LLM의 답변 품질을 높이고 비용(토큰)을 절약합니다.
+
+---
+
+## 6. Integrated Advanced Pipeline (The Final Boss)
+지금까지 배운 모든 기법을 결합하여 구축한 **End-to-End 검색 파이프라인**입니다.
+
+### 💡 파이프라인 흐름
+1.  **MultiQuery**: 질문을 다각화하여 '그물'을 넓게 펼칩니다.
+2.  **Hybrid (Ensemble)**: 넓게 펼친 그물로 키워드와 의미를 모두 낚아올립니다.
+3.  **Compression**: 낚아올린 정보 중 '진짜배기'만 골라내어 압축합니다.
+
+### 🚀 사용 가치
+이 구조는 단순히 문서를 찾는 것을 넘어, **질문의 의도를 파악하고 최적의 정보만 추출**하는 지능형 검색 시스템의 기초가 됩니다. 실무 수준의 RAG 아키텍처를 설계할 때 가장 강력한 기준점이 됩니다.
+
+---
+
 **Tech Stack Summary:**
 * **Orchestration**: LangChain v1 (with `langchain-classic`)
 * **Local LLM/Embedding**: Ollama (`llama3.1:8b`, `bge-m3`)
